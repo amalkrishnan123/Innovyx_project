@@ -1,0 +1,13 @@
+<h1>LIST OF MOVIES</h1>
+<table><tr><th><h1>Title</h1></th><th><h1>Content</h1></th><th><h1>Author</h1></th><th><h1>Year</h1></th><th><h1>Edit/Delete</h1></th></tr>
+{% for i in blog%}
+<tr>
+<td><h2>{{i.title | upper}}</h2></td>
+<td><h2>{{i.content | upper}}</h2></td>
+<td><h2><b>{{i.author}}<b></h2></td>
+{% comment %} <td><a href="{% url 'edit' i.id %}">edit</a>/<a href="{% url 'delete' i.id %}">delete</a></td>     {% endcomment %}
+</tr>
+{% endfor %} 
+</table>
+
+<a href="{% url 'create_post' %}">Create New Post</a>
